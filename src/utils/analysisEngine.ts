@@ -128,15 +128,22 @@ function makeItem(
   uncertaintyReason?: string
 ): ExtractedItem {
   const span = phrase ? findExactSpan(text, phrase) : { start: null, end: null, quote: '' };
+  const verifiedStatus =
+    phrase && span.start === null && status === 'Confirmed' ? 'Unverified' : status;
+  const resolvedReason =
+    phrase && span.start === null && status === 'Confirmed'
+      ? uncertaintyReason ?? 'Quote-Lock could not match this phrase verbatim in the message.'
+      : uncertaintyReason;
+
   return {
     id: uid('req'),
     dimension,
     description,
-    status,
+    status: verifiedStatus,
     quote: span.quote,
     startIndex: span.start,
     endIndex: span.end,
-    uncertaintyReason,
+    uncertaintyReason: resolvedReason,
   };
 }
 
@@ -742,13 +749,23 @@ export function runDemoAnalysis(input: string): AnalysisResult {
   const trimmed = input.trim();
   const normalized = trimmed.toLowerCase();
 
-  if (normalized.includes('bakery') && normalized.includes('menu')) {
+  if (
+    normalized.includes('website for my bakery') &&
+    normalized.includes('show our menu') &&
+    normalized.includes('let people call us')
+  ) {
     return buildBakeryAnalysis(trimmed);
   }
-  if (normalized.includes('student attendance') || (normalized.includes('attendance') && normalized.includes('mobile'))) {
+  if (
+    normalized.includes('mobile application') &&
+    normalized.includes('managing student attendance')
+  ) {
     return buildAttendanceAnalysis(trimmed);
   }
-  if (normalized.includes('iot') && (normalized.includes('factory') || normalized.includes('sensor'))) {
+  if (
+    normalized.includes('iot monitoring dashboard') &&
+    normalized.includes('real-time sensor data')
+  ) {
     return buildIotAnalysis(trimmed);
   }
 

@@ -91,22 +91,17 @@ export function RequirementCard({
 
   return (
     <div
-      onClick={onSelect}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
       className={`group flex items-start justify-between gap-3 rounded-md px-3 py-2.5 transition ${
         isActive
           ? 'bg-brand-50/70 dark:bg-brand-500/15'
           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
       }`}
     >
-      <div className="min-w-0 flex-1 space-y-1">
+      <button
+        type="button"
+        onClick={onSelect}
+        className="min-w-0 flex-1 space-y-1 text-left focus:outline-none"
+      >
         <p className="text-sm text-slate-800 dark:text-slate-200">{item.description}</p>
         {item.quote && (
           <p className="text-xs italic text-slate-500 dark:text-slate-400">"{item.quote}"</p>
@@ -114,7 +109,7 @@ export function RequirementCard({
         {item.uncertaintyReason && (
           <p className="text-xs text-slate-500 dark:text-slate-400">{item.uncertaintyReason}</p>
         )}
-      </div>
+      </button>
 
       <div className="flex shrink-0 items-center gap-2">
         <span className={`text-xs font-medium ${STATUS_DOT[item.status]}`}>
@@ -123,8 +118,7 @@ export function RequirementCard({
         <div className="flex items-center gap-0.5 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
+            onClick={() => {
               setDraftDesc(item.description);
               setDraftStatus(item.status);
               setDraftReason(item.uncertaintyReason || '');
@@ -137,10 +131,7 @@ export function RequirementCard({
           </button>
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onDelete(item.id);
-            }}
+            onClick={() => onDelete(item.id)}
             aria-label="Delete requirement"
             className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-rose-950/60 dark:hover:text-rose-300"
           >

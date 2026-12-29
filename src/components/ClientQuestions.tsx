@@ -2,16 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { Copy, Mail, MessageCircle, Plus, Trash2 } from 'lucide-react';
 import { ClientQuestion, DIMENSIONS, DimensionKey, QuestionPriority } from '../types';
 import {
+  copyToClipboard,
   formatQuestionsEmail,
   formatQuestionsPlain,
   formatQuestionsWhatsApp,
 } from '../utils/exportUtils';
+import { ToastType } from './Toast';
 
 interface ClientQuestionsProps {
   questions: ClientQuestion[];
   projectTitle: string;
   onChange: (updater: (items: ClientQuestion[]) => ClientQuestion[]) => void;
-  onNotify: (msg: string) => void;
+  onNotify: (msg: string, type?: ToastType) => void;
 }
 
 const PRIORITY_BADGE: Record<QuestionPriority, string> = {
@@ -61,8 +63,8 @@ export function ClientQuestions({
   const [newDimension, setNewDimension] = useState<DimensionKey>('requirements');
 
   const copyText = async (text: string, label: string) => {
-    await navigator.clipboard.writeText(text);
-    onNotify(`${label} copied to clipboard.`);
+    const ok = await copyToClipboard(text);
+    onNotify(ok ? `${label} copied to clipboard.` : 'Unable to copy to clipboard.', ok ? 'success' : 'error');
   };
 
   const handleAdd = (e: React.FormEvent) => {
@@ -103,22 +105,25 @@ export function ClientQuestions({
         <div className="flex shrink-0 flex-wrap gap-1.5">
           <button
             type="button"
+            disabled={questions.length === 0}
             onClick={() => copyText(formatQuestionsPlain(questions), 'All questions')}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <Copy className="h-4 w-4" strokeWidth={1.75} /> Copy All
           </button>
           <button
             type="button"
+            disabled={questions.length === 0}
             onClick={() => copyText(formatQuestionsWhatsApp(questions), 'WhatsApp format')}
-            className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+            className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.75} /> WhatsApp
           </button>
           <button
             type="button"
+            disabled={questions.length === 0}
             onClick={() => copyText(formatQuestionsEmail(questions, projectTitle), 'Email format')}
-            className="inline-flex items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-medium text-brand-800 transition hover:bg-brand-100 dark:border-brand-700/70 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25"
+            className="inline-flex items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-medium text-brand-800 transition hover:bg-brand-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-brand-700/70 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25"
           >
             <Mail className="h-4 w-4" strokeWidth={1.75} /> Email
           </button>

@@ -7,12 +7,15 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <div className="flex items-center gap-2 font-semibold text-navy-900 dark:text-slate-100">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 font-semibold text-navy-900 dark:text-slate-100"
+            >
               <span className="flex h-7 w-7 items-center justify-center rounded-md bg-navy-900 text-white dark:bg-brand-600">
                 <ShieldCheck className="h-4 w-4 text-brand-400 dark:text-white" strokeWidth={1.75} />
               </span>
               <span className="font-display font-bold tracking-tight">BriefReady</span>
-            </div>
+            </Link>
             <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
               Quote-locked project briefs for agencies, freelancers, and product teams.
             </p>

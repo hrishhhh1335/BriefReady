@@ -177,7 +177,9 @@ function separatePendingLines(text: string): string {
     }
 
     if (inPendingSection || PENDING_LINE_PATTERN.test(line)) {
-      pending.push(line);
+      if (!/^to be confirmed\.?$/i.test(line)) {
+        pending.push(line);
+      }
     } else {
       confirmed.push(line);
     }

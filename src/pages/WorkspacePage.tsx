@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   FilePlus2,
   RotateCcw,
@@ -7,6 +8,7 @@ import {
   FolderOpen,
 } from 'lucide-react';
 import { useWorkspace } from '../hooks/useWorkspace';
+import { SAMPLE_SCENARIOS } from '../data/sampleScenarios';
 import { InputPanel } from '../components/InputPanel';
 import { OriginalMessage } from '../components/OriginalMessage';
 import { AnalysisPanel } from '../components/AnalysisPanel';
@@ -16,6 +18,7 @@ import { ThemeToggle } from '../components/ThemeToggle';
 
 export function WorkspacePage() {
   const ws = useWorkspace();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [activeHighlightId, setActiveHighlightId] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
@@ -23,6 +26,24 @@ export function WorkspacePage() {
   const notify = (text: string, type: ToastMessage['type'] = 'success') => {
     setToast({ id: `${Date.now()}`, text, type });
   };
+
+  useEffect(() => {
+    const scenarioId = searchParams.get('scenario');
+    if (!scenarioId) return;
+    const found = SAMPLE_SCENARIOS.find((s) => s.id === scenarioId);
+    if (found) {
+      ws.startNewAnalysis();
+      ws.setInputText(found.text);
+      setActiveHighlightId(null);
+      setToast({
+        id: `${Date.now()}`,
+        text: `${found.label} loaded. Click Analyze Request to extract scope.`,
+        type: 'info',
+      });
+    }
+    setSearchParams({}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const handleSave = () => {
     ws.saveWorkspace();
@@ -75,18 +96,21 @@ export function WorkspacePage() {
     <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100">
       {/* Top Workspace Nav */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 no-print">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 font-semibold text-navy-900 dark:text-slate-100">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Link
+              to="/"
+              className="flex shrink-0 items-center gap-2 font-semibold text-navy-900 dark:text-slate-100"
+            >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 text-white dark:bg-brand-600">
                 <ShieldCheck className="h-4 w-4 text-brand-400 dark:text-white" strokeWidth={1.75} />
               </span>
               <span className="hidden font-display font-bold tracking-tight sm:inline">
                 BriefReady
               </span>
-            </div>
-            <span className="h-5 w-px bg-slate-200 dark:bg-slate-700" />
-            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Workspace</span>
+            </Link>
+            <span className="h-5 w-px shrink-0 bg-slate-200 dark:bg-slate-700" />
+            <span className="truncate text-sm font-medium text-slate-700 dark:text-slate-300">Workspace</span>
             {ws.analysis ? (
               isDemoActive ? (
                 <span className="hidden rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 dark:border-amber-800/70 dark:bg-amber-950/60 dark:text-amber-300 sm:inline-flex">
@@ -104,7 +128,7 @@ export function WorkspacePage() {
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
             {ws.hasSavedWorkspace && (
               <button
@@ -120,7 +144,8 @@ export function WorkspacePage() {
               type="button"
               onClick={handleSave}
               disabled={!ws.analysis}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              aria-label="Save"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-3"
             >
               <Save className="h-4 w-4" strokeWidth={1.75} />
               <span className="hidden sm:inline">Save</span>
@@ -128,7 +153,8 @@ export function WorkspacePage() {
             <button
               type="button"
               onClick={() => setConfirmResetOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              aria-label="Reset"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-3"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
               <span className="hidden sm:inline">Reset</span>
@@ -139,10 +165,12 @@ export function WorkspacePage() {
                 ws.startNewAnalysis();
                 setActiveHighlightId(null);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-medium text-white transition-all duration-150 hover:bg-navy-800 active:scale-[0.97] dark:bg-brand-600 dark:hover:bg-brand-500"
+              aria-label="New Analysis"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-2.5 py-1.5 text-xs font-medium text-white transition-all duration-150 hover:bg-navy-800 active:scale-[0.97] dark:bg-brand-600 dark:hover:bg-brand-500 sm:px-3"
             >
               <FilePlus2 className="h-4 w-4" strokeWidth={1.75} />
-              New Analysis
+              <span className="sm:hidden">New</span>
+              <span className="hidden sm:inline">New Analysis</span>
             </button>
           </div>
         </div>
@@ -175,7 +203,9 @@ export function WorkspacePage() {
                 items={ws.analysis.items}
                 vagueTerms={ws.analysis.vagueTerms}
                 activeHighlightId={activeHighlightId}
-                onSelectHighlight={setActiveHighlightId}
+                onSelectHighlight={(id) =>
+                  setActiveHighlightId((prev) => (prev === id ? null : id))
+                }
               />
             </div>
             <div className="min-w-0 lg:col-span-8">
@@ -198,7 +228,7 @@ export function WorkspacePage() {
                 onChangeChecklist={ws.setChecklist}
                 onChangeQuestions={ws.setQuestions}
                 onToggleDimensionConfirmed={ws.toggleDimensionConfirmed}
-                onNotify={(msg) => notify(msg)}
+                onNotify={(msg, type) => notify(msg, type)}
               />
             </div>
           </div>

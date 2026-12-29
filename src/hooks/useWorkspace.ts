@@ -4,6 +4,7 @@ import {
   AnalysisResult,
   ClientQuestion,
   DeliverableCheckItem,
+  DIMENSIONS,
   DimensionKey,
   EditableBrief,
   ExtractedItem,
@@ -123,7 +124,26 @@ export function useWorkspace() {
           return null;
         }
 
-        const result = payload as AnalysisResult;
+        const candidate = payload as Partial<AnalysisResult> | null;
+        if (
+          !candidate ||
+          typeof candidate !== 'object' ||
+          !Array.isArray(candidate.items) ||
+          !candidate.brief ||
+          typeof candidate.brief !== 'object' ||
+          typeof candidate.originalMessage !== 'string'
+        ) {
+          setAnalysisError({
+            code: 'INVALID_RESPONSE',
+            message:
+              'The analysis endpoint returned an unexpected response. Ensure the API server is running or use Demo Mode below.',
+            retryable: true,
+            requestId: response.headers.get('X-Request-Id') ?? undefined,
+          });
+          return null;
+        }
+
+        const result = candidate as AnalysisResult;
         setAnalysis(result);
         setAnalysisError(null);
         return result;
@@ -164,7 +184,10 @@ export function useWorkspace() {
         (i) => (i.status === 'Confirmed' || i.status === 'Unclear') && i.startIndex !== null
       ).length;
       const downgradedClaims = demo.items.filter((i) => i.status === 'Unverified').length;
-      const missingDimensions = demo.items.filter((i) => i.status === 'Missing').length;
+      const missingDimensions = DIMENSIONS.filter((dim) => {
+        const dimItems = demo.items.filter((i) => i.dimension === dim.key);
+        return dimItems.length === 0 || dimItems.every((i) => i.status === 'Missing');
+      }).length;
 
       const wrapped: AnalysisResult = {
         ...demo,

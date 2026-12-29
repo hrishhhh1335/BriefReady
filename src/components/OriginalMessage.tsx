@@ -21,6 +21,7 @@ export function OriginalMessage({
   items,
   vagueTerms,
   activeHighlightId,
+  onSelectHighlight,
 }: OriginalMessageProps) {
   // Build non-overlapping highlight spans from items with exact indices, prioritizing activeHighlightId
   const spans: Array<{
@@ -32,7 +33,13 @@ export function OriginalMessage({
   }> = [];
 
   for (const item of items) {
-    if (item.startIndex !== null && item.endIndex !== null && item.endIndex > item.startIndex) {
+    if (
+      item.startIndex !== null &&
+      item.endIndex !== null &&
+      item.startIndex >= 0 &&
+      item.endIndex <= message.length &&
+      item.endIndex > item.startIndex
+    ) {
       spans.push({
         start: item.startIndex,
         end: item.endIndex,
@@ -44,16 +51,16 @@ export function OriginalMessage({
   }
 
   for (const v of vagueTerms) {
-    const overlapsExisting = spans.some((s) => v.startIndex < s.end && v.endIndex > s.start);
-    if (!overlapsExisting) {
-      spans.push({
-        start: v.startIndex,
-        end: v.endIndex,
-        kind: 'vague',
-        id: v.id,
-        isActive: v.id === activeHighlightId,
-      });
+    if (v.startIndex < 0 || v.endIndex > message.length || v.endIndex <= v.startIndex) {
+      continue;
     }
+    spans.push({
+      start: v.startIndex,
+      end: v.endIndex,
+      kind: 'vague',
+      id: v.id,
+      isActive: v.id === activeHighlightId,
+    });
   }
 
   // Sort active span first when resolving overlaps, then start index
@@ -122,7 +129,10 @@ export function OriginalMessage({
           return (
             <mark
               key={i}
-              className={`rounded px-1 py-0.5 transition-all duration-150 ${base} ${activeClass}`}
+              onClick={() => seg.id && onSelectHighlight?.(seg.id)}
+              className={`rounded px-1 py-0.5 transition-all duration-150 ${
+                onSelectHighlight ? 'cursor-pointer' : ''
+              } ${base} ${activeClass}`}
             >
               {seg.text}
             </mark>

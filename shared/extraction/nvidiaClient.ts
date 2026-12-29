@@ -384,7 +384,17 @@ export async function extractWithNvidia(
 
       const baseDelay = 400 * 2 ** attempt;
       const jitter = Math.floor(Math.random() * 250);
-      await sleep(baseDelay + jitter, signal);
+      try {
+        await sleep(baseDelay + jitter, signal);
+      } catch {
+        throw new ExtractionError({
+          status: 499,
+          code: 'UPSTREAM_ERROR',
+          message: 'Analysis request was cancelled.',
+          retryable: true,
+          requestId,
+        });
+      }
     } finally {
       clearTimeout(timeoutId);
       signal?.removeEventListener('abort', onCallerAbort);

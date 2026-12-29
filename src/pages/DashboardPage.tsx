@@ -186,7 +186,7 @@ export function DashboardPage() {
               {SAMPLE_SCENARIOS.map((sample) => (
                 <Link
                   key={sample.id}
-                  to="/workspace"
+                  to={`/workspace?scenario=${encodeURIComponent(sample.id)}`}
                   className="flex items-center justify-between py-2.5 text-sm transition hover:text-brand-700 dark:hover:text-brand-300"
                 >
                   <div>

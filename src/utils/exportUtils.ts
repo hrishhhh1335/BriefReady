@@ -1,9 +1,17 @@
 import { ClientQuestion, EditableBrief } from '../types';
 
-export function formatBriefAsMarkdown(brief: EditableBrief, originalMessage: string): string {
+export function formatBriefAsMarkdown(
+  brief: EditableBrief,
+  originalMessage: string,
+  isDemoMode = true
+): string {
+  const modeNotice = isDemoMode
+    ? 'Generated in BriefReady (DEMO MODE — deterministic frontend preview). Unconfirmed items remain marked "To be confirmed".'
+    : 'Generated in BriefReady (Live AI · Quote-Locked). Unconfirmed items remain marked "To be confirmed".';
+
   return `# ${brief.title}
 
-> Generated in BriefReady (DEMO MODE — deterministic frontend preview). Unconfirmed items remain marked "To be confirmed".
+> ${modeNotice}
 
 ## Project Description
 ${brief.description}
@@ -58,6 +66,32 @@ ${lines.join('\n\n')}
 Once confirmed, we will send over the finalized brief for your review.
 
 Best regards,`;
+}
+
+export async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall back to execCommand below
+  }
+
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
 }
 
 export function downloadTextFile(filename: string, content: string, mimeType = 'text/markdown;charset=utf-8') {

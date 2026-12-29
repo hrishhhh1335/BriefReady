@@ -19,6 +19,7 @@ import { ProjectBrief } from './ProjectBrief';
 import { DeliverablesChecklist } from './DeliverablesChecklist';
 import { ClientQuestions } from './ClientQuestions';
 import { AnimatedContent } from './AnimatedContent';
+import { ToastType } from './Toast';
 
 interface AnalysisPanelProps {
   analysis: AnalysisResult;
@@ -31,7 +32,7 @@ interface AnalysisPanelProps {
   onChangeChecklist: (updater: (items: DeliverableCheckItem[]) => DeliverableCheckItem[]) => void;
   onChangeQuestions: (updater: (items: ClientQuestion[]) => ClientQuestion[]) => void;
   onToggleDimensionConfirmed: (dim: DimensionKey) => void;
-  onNotify: (msg: string) => void;
+  onNotify: (msg: string, type?: ToastType) => void;
 }
 
 type TabKey = 'overview' | 'requirements' | 'brief' | 'questions' | 'verification';
@@ -542,6 +543,7 @@ export function AnalysisPanel({
           <ProjectBrief
             brief={analysis.brief}
             originalMessage={analysis.originalMessage}
+            isDemoMode={analysis.isDemoMode}
             items={analysis.items}
             dimensionOverrides={analysis.dimensionOverrides}
             onChange={onUpdateBrief}
@@ -644,21 +646,18 @@ export function AnalysisPanel({
                     ? 'Downgraded · Unverified'
                     : 'Missing';
 
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => hasSpan && onSelectHighlight(item.id)}
-                    className={`flex h-full min-w-0 flex-col justify-between rounded-2xl border bg-white p-5 text-left transition-all duration-200 dark:bg-slate-900 ${
-                      hasSpan
-                        ? 'cursor-pointer hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-lg dark:hover:border-blue-500/40'
-                        : 'cursor-default'
-                    } ${
-                      isActive
-                        ? 'border-brand-400 bg-brand-50/40 ring-1 ring-brand-200 dark:border-brand-500/70 dark:bg-brand-500/15 dark:ring-brand-500/40'
-                        : 'border-slate-200 dark:border-slate-800'
-                    }`}
-                  >
+                const cardClassName = `flex h-full min-w-0 flex-col justify-between rounded-2xl border bg-white p-5 text-left transition-all duration-200 dark:bg-slate-900 ${
+                  hasSpan
+                    ? 'cursor-pointer hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-lg dark:hover:border-blue-500/40'
+                    : 'cursor-default'
+                } ${
+                  isActive
+                    ? 'border-brand-400 bg-brand-50/40 ring-1 ring-brand-200 dark:border-brand-500/70 dark:bg-brand-500/15 dark:ring-brand-500/40'
+                    : 'border-slate-200 dark:border-slate-800'
+                }`;
+
+                const cardBody = (
+                  <>
                     <div className="w-full min-w-0">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -701,7 +700,22 @@ export function AnalysisPanel({
                         </p>
                       )}
                     </div>
+                  </>
+                );
+
+                return hasSpan ? (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onSelectHighlight(item.id)}
+                    className={cardClassName}
+                  >
+                    {cardBody}
                   </button>
+                ) : (
+                  <div key={item.id} className={cardClassName}>
+                    {cardBody}
+                  </div>
                 );
               })}
             </div>

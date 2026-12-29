@@ -2,15 +2,17 @@ import { useState } from 'react';
 import { Copy, Download, Pencil, Check, Printer } from 'lucide-react';
 import { DimensionKey, DimensionOverride, EditableBrief, ExtractedItem } from '../types';
 import { getEffectiveDimensionStatus } from '../utils/analysisEngine';
-import { downloadTextFile, formatBriefAsMarkdown } from '../utils/exportUtils';
+import { copyToClipboard, downloadTextFile, formatBriefAsMarkdown } from '../utils/exportUtils';
+import { ToastType } from './Toast';
 
 interface ProjectBriefProps {
   brief: EditableBrief;
   originalMessage: string;
+  isDemoMode?: boolean;
   items?: ExtractedItem[];
   dimensionOverrides?: Partial<Record<DimensionKey, DimensionOverride>>;
   onChange: (patch: Partial<EditableBrief>) => void;
-  onNotify: (msg: string) => void;
+  onNotify: (msg: string, type?: ToastType) => void;
 }
 
 interface BriefSectionDef {
@@ -38,6 +40,7 @@ const BENTO_ROWS: [BriefSectionDef, BriefSectionDef][] = [
 export function ProjectBrief({
   brief,
   originalMessage,
+  isDemoMode = true,
   items = [],
   dimensionOverrides,
   onChange,
@@ -46,13 +49,13 @@ export function ProjectBrief({
   const [isEditing, setIsEditing] = useState(false);
 
   const handleCopy = async () => {
-    const md = formatBriefAsMarkdown(brief, originalMessage);
-    await navigator.clipboard.writeText(md);
-    onNotify('Project brief copied.');
+    const md = formatBriefAsMarkdown(brief, originalMessage, isDemoMode);
+    const ok = await copyToClipboard(md);
+    onNotify(ok ? 'Project brief copied.' : 'Unable to copy to clipboard.', ok ? 'success' : 'error');
   };
 
   const handleDownload = () => {
-    const md = formatBriefAsMarkdown(brief, originalMessage);
+    const md = formatBriefAsMarkdown(brief, originalMessage, isDemoMode);
     const safeName = brief.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'project-brief';
     downloadTextFile(`${safeName}.md`, md);
     onNotify('Exported project brief.');
@@ -73,11 +76,11 @@ export function ProjectBrief({
     const uniqueQuotes = Array.from(new Set(dimQuotes));
 
     const isSplitField = section.key === 'deliverables' || section.key === 'features';
-    const pendingMarker = /\n\s*unconfirmed\s*\/?\s*pending\s*:\s*\n/i;
+    const pendingMarker = /(?:^|\r?\n)\s*unconfirmed\s*\/?\s*pending\s*:\s*(?:\r?\n|$)/i;
     const hasInlinePending =
       isSplitField &&
       (pendingMarker.test(val) ||
-        /\b(?:pending confirmation|to be confirmed|optional|maybe|later)\b/i.test(val));
+        /\b(?:pending confirmation|to be confirmed|unconfirmed|optional|maybe|later|if it(?:'|’)s not too complicated|if not too complicated|if possible|nice to have|could)\b/i.test(val));
 
     let confirmedPart = val;
     let pendingPart = '';
