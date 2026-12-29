@@ -1,0 +1,10 @@
+# Dependencies & build
+node_modules
+dist
+.cloudflare
+
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+*.local
