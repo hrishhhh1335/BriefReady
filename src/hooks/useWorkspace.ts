@@ -4,10 +4,15 @@ import {
   AnalysisResult,
   ClientQuestion,
   DeliverableCheckItem,
+  DimensionKey,
   EditableBrief,
   ExtractedItem,
 } from '../types';
-import { runDemoAnalysis } from '../utils/analysisEngine';
+import {
+  getAiDimensionStatus,
+  getEffectiveDimensionStatus,
+  runDemoAnalysis,
+} from '../utils/analysisEngine';
 
 const STORAGE_KEY = 'briefready_workspace_v1';
 
@@ -255,6 +260,59 @@ export function useWorkspace() {
     );
   }, []);
 
+  const toggleDimensionConfirmed = useCallback(
+    (dim: DimensionKey) => {
+      if (!analysis) return;
+
+      const currentEff = getEffectiveDimensionStatus(
+        dim,
+        analysis.items,
+        analysis.dimensionOverrides
+      );
+      const existingOverride = analysis.dimensionOverrides?.[dim];
+      const aiStatus =
+        existingOverride?.originalStatus ??
+        getAiDimensionStatus(analysis.items.filter((i) => i.dimension === dim));
+      const nextConfirmed = currentEff.status !== 'Confirmed';
+
+      const nextOverrides = {
+        ...(analysis.dimensionOverrides ?? {}),
+      };
+
+      // If toggling back to the original AI status, remove the override cleanly
+      if (nextConfirmed === (aiStatus === 'Confirmed')) {
+        delete nextOverrides[dim];
+      } else {
+        nextOverrides[dim] = {
+          userConfirmed: nextConfirmed,
+          originalStatus: aiStatus,
+        };
+      }
+
+      const nextAnalysis: AnalysisResult = {
+        ...analysis,
+        dimensionOverrides: nextOverrides,
+      };
+
+      setAnalysis(nextAnalysis);
+
+      try {
+        const timestamp = new Date().toISOString();
+        const payload: WorkspaceState = {
+          inputText: analysis.originalMessage,
+          analysis: nextAnalysis,
+          savedAt: timestamp,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        setSavedAt(timestamp);
+        setHasSavedWorkspace(true);
+      } catch {
+        // Ignore storage quota errors
+      }
+    },
+    [analysis]
+  );
+
   const setQuestions = useCallback((updater: (items: ClientQuestion[]) => ClientQuestion[]) => {
     setAnalysis((prev) => (prev ? { ...prev, questions: updater(prev.questions) } : prev));
   }, []);
@@ -280,5 +338,6 @@ export function useWorkspace() {
     updateBrief,
     setChecklist,
     setQuestions,
+    toggleDimensionConfirmed,
   };
 }

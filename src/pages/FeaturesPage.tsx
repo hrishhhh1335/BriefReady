@@ -18,7 +18,7 @@ const FEATURES = [
   {
     icon: Layers,
     title: 'Requirement extraction',
-    desc: 'Organises client requests into six structured dimensions so Deliverables, Dates, Roles, and completion criteria are never missed.',
+    desc: 'Organizes client requests into six structured dimensions so Deliverables, Dates, Roles, and completion criteria are never missed.',
   },
   {
     icon: MessageSquareWarning,
@@ -47,7 +47,7 @@ const FEATURES = [
   },
   {
     icon: FileSearch,
-    title: 'Prioritised client questions',
+    title: 'Prioritized client questions',
     desc: 'Groups open questions by High, Medium, and Low priority with one-click copy for WhatsApp and formal email.',
   },
   {
@@ -64,18 +64,18 @@ const FEATURES = [
 
 export function FeaturesPage() {
   return (
-    <div className="min-h-screen bg-transparent text-slate-900">
+    <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600 animate-hero-reveal dark:text-brand-400">
             Features
           </span>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-navy-900">
+          <h1 className="mt-2 text-balance font-display text-4xl font-extrabold tracking-tight text-navy-900 animate-hero-reveal dark:text-slate-100">
             Everything needed to turn vague requests into clear scope.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 animate-hero-reveal-delay-1 dark:text-slate-300">
             Each capability in BriefReady is built around one principle: never guess what a client
             meant when you can verify it.
           </p>
@@ -87,30 +87,36 @@ export function FeaturesPage() {
             return (
               <div
                 key={f.title}
-                className="rounded-xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-card"
+                className="rounded-xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-card dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
               >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-                  <Icon className="h-4.5 w-4.5" />
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </span>
-                <h2 className="mt-4 text-base font-semibold text-navy-900">{f.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.desc}</p>
+                <h2 className="mt-4 font-display text-base font-semibold text-navy-900 dark:text-slate-100">
+                  {f.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {f.desc}
+                </p>
               </div>
             );
           })}
         </section>
 
-        <div className="mt-14 rounded-xl border border-slate-200 bg-white p-8 text-center">
-          <h2 className="text-xl font-semibold text-navy-900">Ready to explore these features?</h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
+        <div className="mt-14 rounded-xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="font-display text-xl font-semibold text-navy-900 dark:text-slate-100">
+            Ready to explore these features?
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-300">
             Launch the interactive workspace to test sample scenarios or paste your own client
             request.
           </p>
           <div className="mt-5">
             <Link
               to="/workspace"
-              className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+              className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 dark:bg-brand-600 dark:hover:bg-brand-500"
             >
-              Launch Workspace <ArrowRight className="h-4 w-4" />
+              Launch Workspace <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
         </div>

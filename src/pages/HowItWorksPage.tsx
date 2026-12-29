@@ -18,7 +18,7 @@ const STEPS = [
   {
     num: '03',
     title: 'Extract structured requirements',
-    desc: 'Organise findings into six consistent dimensions: Deliverables, Features, Requirements, Dates, Roles, and Definition of Done.',
+    desc: 'Organize findings into six consistent dimensions: Deliverables, Features, Requirements, Dates, Roles, and Definition of Done.',
   },
   {
     num: '04',
@@ -33,7 +33,7 @@ const STEPS = [
   {
     num: '06',
     title: 'Generate clarification questions',
-    desc: 'Copy prioritised questions formatted for WhatsApp or formal email to close every gap quickly.',
+    desc: 'Copy prioritized questions formatted for WhatsApp or formal email to close every gap quickly.',
   },
 ];
 
@@ -60,18 +60,18 @@ const STAGES = [
 
 export function HowItWorksPage() {
   return (
-    <div className="min-h-screen bg-transparent text-slate-900">
+    <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600 animate-hero-reveal dark:text-brand-400">
             How It Works
           </span>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-navy-900">
+          <h1 className="mt-2 text-balance font-display text-4xl font-extrabold tracking-tight text-navy-900 animate-hero-reveal dark:text-slate-100">
             From raw message to locked scope in six steps.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 animate-hero-reveal-delay-1 dark:text-slate-300">
             BriefReady follows a repeatable, transparent workflow designed so freelancers and teams
             can verify every requirement before quoting.
           </p>
@@ -80,20 +80,29 @@ export function HowItWorksPage() {
         {/* 6 Steps */}
         <section className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((step) => (
-            <div key={step.num} className="rounded-xl border border-slate-200 bg-white p-5">
-              <span className="font-mono text-xs font-semibold text-brand-600">{step.num}</span>
-              <h2 className="mt-2 text-base font-semibold text-navy-900">{step.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.desc}</p>
+            <div
+              key={step.num}
+              className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+            >
+              <span className="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400">
+                {step.num}
+              </span>
+              <h2 className="mt-2 text-base font-semibold text-navy-900 dark:text-slate-100">
+                {step.title}
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {step.desc}
+              </p>
             </div>
           ))}
         </section>
 
         {/* Three-Stage Quote-Lock Architecture */}
         <section className="mt-16">
-          <h2 className="text-2xl font-bold tracking-tight text-navy-900">
+          <h2 className="text-2xl font-bold tracking-tight text-navy-900 dark:text-slate-100">
             Three-stage Quote-Lock architecture
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600">
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
             In this frontend demo, all three stages are simulated deterministically right inside
             your browser—no backend or API key required.
           </p>
@@ -102,15 +111,24 @@ export function HowItWorksPage() {
             {STAGES.map((stage) => {
               const Icon = stage.icon;
               return (
-                <div key={stage.step} className="rounded-xl border border-slate-200 bg-white p-6">
+                <div
+                  key={stage.step}
+                  className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+                >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-white">
-                      <Icon className="h-4.5 w-4.5 text-brand-400" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 text-white dark:bg-brand-600">
+                      <Icon className="h-5 w-5 text-brand-400 dark:text-white" strokeWidth={1.75} />
                     </span>
-                    <span className="text-xs font-medium text-slate-400">{stage.step}</span>
+                    <span className="font-mono text-xs font-medium text-slate-400 dark:text-slate-500">
+                      {stage.step}
+                    </span>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-navy-900">{stage.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{stage.desc}</p>
+                  <h3 className="mt-4 font-display text-base font-semibold text-navy-900 dark:text-slate-100">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {stage.desc}
+                  </p>
                 </div>
               );
             })}
@@ -125,9 +143,9 @@ export function HowItWorksPage() {
         <div className="mt-12">
           <Link
             to="/workspace"
-            className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 dark:bg-brand-600 dark:hover:bg-brand-500"
           >
-            Try It in the Workspace <ArrowRight className="h-4 w-4" />
+            Try It in the Workspace <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
           </Link>
         </div>
       </main>

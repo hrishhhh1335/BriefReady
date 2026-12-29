@@ -5,13 +5,12 @@ import { HowItWorksPage } from './pages/HowItWorksPage';
 import { FeaturesPage } from './pages/FeaturesPage';
 import { AboutPage } from './pages/AboutPage';
 import { WorkspacePage } from './pages/WorkspacePage';
-import { ParticleBackground } from './components/ParticleBackground';
+import { ThemeProvider } from './context/ThemeContext';
 
 export default function App() {
   return (
-    <>
-      <ParticleBackground />
-      <div className="relative z-10 min-h-screen">
+    <ThemeProvider>
+      <div className="relative z-10 min-h-screen transition-colors duration-500">
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<AboutPage />} />
@@ -24,6 +23,6 @@ export default function App() {
           </Routes>
         </BrowserRouter>
       </div>
-    </>
+    </ThemeProvider>
   );
 }

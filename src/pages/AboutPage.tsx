@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { GradientText } from '../components/GradientText';
+import { AnimatedContent } from '../components/AnimatedContent';
 
 const TRUTHFULNESS_RULES = [
   {
@@ -46,7 +48,7 @@ const SAFETY_LAYERS = [
     icon: ScanText,
     title: 'Local Scan & Preparation',
     desc: 'Deterministic vague-word scanner and optional PII redaction run in your browser before anything leaves the device.',
-    accent: 'bg-brand-50 text-brand-700',
+    accent: 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300',
   },
   {
     layer: 'LAYER 02',
@@ -54,7 +56,7 @@ const SAFETY_LAYERS = [
     icon: Cpu,
     title: 'Sandboxed AI Extraction',
     desc: 'NVIDIA Nemotron 3.5 Lightning extracts structured scope inside XML prompt-injection framing, checked by strict Zod schema validation.',
-    accent: 'bg-navy-50 text-navy-900',
+    accent: 'bg-navy-50 text-navy-900 dark:bg-slate-800 dark:text-slate-200',
   },
   {
     layer: 'LAYER 03',
@@ -62,7 +64,7 @@ const SAFETY_LAYERS = [
     icon: Lock,
     title: 'Word-for-Word Proof Check',
     desc: 'Deterministic code verifies every quote verbatim against the original message before allowing it into Confirmed—unmatched claims are downgraded.',
-    accent: 'bg-emerald-50 text-emerald-700',
+    accent: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
   },
 ];
 
@@ -114,144 +116,195 @@ const PRIVACY_POINTS = [
 
 export function AboutPage() {
   return (
-    <div className="min-h-screen bg-transparent text-slate-900">
+    <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100">
       <Navbar />
 
       <main className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         {/* 1. Hero / Mission */}
-        <section className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-brand-700">
-            About BriefReady
-          </span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
-            Stop guessing what a client actually asked for.
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-            BriefReady turns vague client messages—like{' '}
-            <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[13px] text-navy-900">
-              &ldquo;build me a modern bakery website ASAP&rdquo;
+        <section>
+          <AnimatedContent
+            className="max-w-3xl"
+            trigger="mount"
+            distance={40}
+            blur={6}
+            scale={0.97}
+            duration={0.75}
+            stagger={0.1}
+            ease="power3.out"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-brand-700 dark:border-brand-700/60 dark:bg-brand-500/15 dark:text-brand-300">
+              About BriefReady
             </span>
-            —into editable, quote-locked project briefs without inventing details. Every confirmed
-            item traces directly back to the client’s own words.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link
-              to="/workspace"
-              className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-subtle transition hover:bg-navy-800"
-            >
-              Try the Workspace
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/how-it-works"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-            >
-              Explore How It Works
-            </Link>
-          </div>
+            <h1 className="mt-4 text-balance font-display text-3xl font-extrabold tracking-tight text-navy-900 dark:text-slate-100 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+              Stop guessing what a client{' '}
+              <GradientText
+                colors={['#60A5FA', '#38BDF8', '#34D399']}
+                animationSpeed={4.5}
+                variant="flow"
+                glow={0.35}
+                scale={2.5}
+                pauseOnHover={true}
+              >
+                actually asked for.
+              </GradientText>
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+              BriefReady turns vague client messages—like{' '}
+              <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[13px] font-medium text-navy-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                &ldquo;build me a modern bakery website ASAP&rdquo;
+              </span>
+              —into editable, quote-locked project briefs without inventing details. Every confirmed
+              item traces directly back to the client’s own words.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                to="/workspace"
+                className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-subtle transition-all duration-150 hover:bg-navy-800 active:scale-[0.97] dark:bg-brand-600 dark:hover:bg-brand-500"
+              >
+                Try the Workspace
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+              <Link
+                to="/how-it-works"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-all duration-150 hover:bg-slate-50 active:scale-[0.97] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Explore How It Works
+              </Link>
+            </div>
+          </AnimatedContent>
         </section>
 
         {/* 2. Why BriefReady Exists */}
         <section className="mt-16">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400">
               Why BriefReady Exists
             </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy-900 dark:text-slate-100">
               Evidence-backed scoping beats confident guesswork.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               When you paste a short message into a generic AI chatbot, it often tries to be helpful
               by filling in the blanks—inventing page counts, deadlines, and budgets as if the
               client agreed to them. BriefReady follows four strict truthfulness rules instead.
             </p>
           </div>
 
-          <div className="mt-6 grid gap-5 lg:grid-cols-12">
+          <AnimatedContent
+            className="mt-6 grid gap-5 lg:grid-cols-12"
+            stagger={0.1}
+            distance={48}
+            blur={5}
+            scale={0.96}
+            duration={0.7}
+            threshold={0.1}
+            once={true}
+          >
             {/* Contrast card: Generic Chatbot */}
-            <div className="rounded-xl border border-rose-200 bg-white p-6 lg:col-span-5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-rose-800">
-                <XCircle className="h-4 w-4 shrink-0 text-rose-600" />
+            <div className="rounded-xl border border-rose-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-lg dark:border-rose-900/70 dark:bg-slate-900 dark:hover:border-blue-500/40 lg:col-span-5">
+              <div className="flex items-center gap-2 font-display text-sm font-semibold text-rose-800 dark:text-rose-300">
+                <XCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" strokeWidth={1.75} />
                 Generic AI Chatbots
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                 Fluent, polished summaries that quietly blend assumptions with facts.
               </p>
-              <ul className="mt-4 space-y-2.5 text-xs text-slate-700">
-                <li className="rounded-lg border border-rose-100 bg-rose-50/60 px-3 py-2">
+              <ul className="mt-4 space-y-2.5 text-xs text-slate-700 dark:text-rose-200">
+                <li className="rounded-lg border border-rose-100 bg-rose-50/60 px-3 py-2 dark:border-rose-900/60 dark:bg-rose-950/50">
                   Guesses page counts like &ldquo;5 responsive pages&rdquo; that were never requested.
                 </li>
-                <li className="rounded-lg border border-rose-100 bg-rose-50/60 px-3 py-2">
+                <li className="rounded-lg border border-rose-100 bg-rose-50/60 px-3 py-2 dark:border-rose-900/60 dark:bg-rose-950/50">
                   Turns &ldquo;ASAP&rdquo; into invented delivery windows or launch milestones.
                 </li>
-                <li className="rounded-lg border border-rose-100 bg-rose-50/60 px-3 py-2">
+                <li className="rounded-lg border border-rose-100 bg-rose-50/60 px-3 py-2 dark:border-rose-900/60 dark:bg-rose-950/50">
                   Invents budgets, tech stacks, or integrations without flagging them as open questions.
                 </li>
               </ul>
             </div>
 
             {/* BriefReady 4 Truthfulness Rules */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-7">
-              <div className="flex items-center gap-2 text-sm font-semibold text-navy-900">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+            <div className="rounded-xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40 lg:col-span-7">
+              <div className="flex items-center gap-2 font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
                 BriefReady’s Four Truthfulness Rules
               </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <AnimatedContent
+                className="mt-4 grid gap-3 sm:grid-cols-2"
+                stagger={0.1}
+                distance={48}
+                blur={5}
+                scale={0.96}
+                duration={0.7}
+                threshold={0.1}
+                once={true}
+              >
                 {TRUTHFULNESS_RULES.map((rule) => (
                   <div
                     key={rule.number}
-                    className="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5"
+                    className="rounded-lg border border-slate-100 bg-slate-50/70 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-800/60 dark:hover:border-blue-500/40"
                   >
-                    <span className="font-mono text-[11px] font-medium text-brand-700">
+                    <span className="font-mono text-[11px] font-medium text-brand-700 dark:text-brand-300">
                       RULE {rule.number}
                     </span>
-                    <h3 className="mt-1 text-sm font-semibold text-navy-900">{rule.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{rule.desc}</p>
+                    <h3 className="mt-1 font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
+                      {rule.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                      {rule.desc}
+                    </p>
                   </div>
                 ))}
-              </div>
+              </AnimatedContent>
             </div>
-          </div>
+          </AnimatedContent>
         </section>
 
         {/* 3. How the 3-Layer Safety Net Works */}
         <section className="mt-16">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400">
               Architecture
             </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 dark:text-slate-100">
               How the 3-layer safety net works
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               AI helps extract structure, but deterministic code stays in charge of verification so
-              nothing slips into <span className="font-mono text-xs font-medium text-emerald-700">Confirmed</span> without proof.
+              nothing slips into{' '}
+              <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                Confirmed
+              </span>{' '}
+              without proof.
             </p>
           </div>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
             {SAFETY_LAYERS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.layer}
-                  className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-subtle"
+                  className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40"
                 >
                   <div className="flex items-center justify-between">
                     <span
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${item.accent}`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg ${item.accent}`}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </span>
-                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600">
+                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       {item.layer}
                     </span>
                   </div>
-                  <div className="mt-4 font-mono text-[11px] font-medium text-brand-700">
+                  <div className="mt-4 font-mono text-[11px] font-medium text-brand-700 dark:text-brand-300">
                     {item.location}
                   </div>
-                  <h3 className="mt-1 text-base font-semibold text-navy-900">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                  <h3 className="mt-1 font-display text-base font-semibold text-navy-900 dark:text-slate-100">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {item.desc}
+                  </p>
                 </div>
               );
             })}
@@ -261,10 +314,10 @@ export function AboutPage() {
         {/* 4. Who It Helps */}
         <section className="mt-16">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400">
               Who It Helps
             </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy-900 dark:text-slate-100">
               Built for anyone who turns rough requests into real work
             </h2>
           </div>
@@ -275,13 +328,17 @@ export function AboutPage() {
               return (
                 <div
                   key={audience.title}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-subtle"
+                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40"
                 >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
-                    <Icon className="h-4 w-4" />
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
-                  <h3 className="mt-3 text-sm font-semibold text-navy-900">{audience.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{audience.desc}</p>
+                  <h3 className="mt-3 font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
+                    {audience.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {audience.desc}
+                  </p>
                 </div>
               );
             })}
@@ -289,16 +346,16 @@ export function AboutPage() {
         </section>
 
         {/* 5. Privacy & Security Promise */}
-        <section className="mt-16 rounded-xl border border-slate-200 bg-white p-6 shadow-subtle sm:p-8">
+        <section className="mt-16 rounded-xl border border-slate-200 bg-white p-6 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40 sm:p-8">
           <div className="flex items-start gap-3">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-              <ShieldCheck className="h-5 w-5" />
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <ShieldCheck className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div>
-              <span className="font-mono text-xs font-medium uppercase tracking-wider text-emerald-700">
+              <span className="font-mono text-xs font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 Privacy &amp; Security Promise
               </span>
-              <h2 className="mt-1 text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
+              <h2 className="mt-1 font-display text-xl font-bold tracking-tight text-navy-900 dark:text-slate-100 sm:text-2xl">
                 Lightweight by design. Controlled by you.
               </h2>
             </div>
@@ -307,10 +364,14 @@ export function AboutPage() {
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {PRIVACY_POINTS.map((point) => (
               <li key={point.title} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
                 <div>
-                  <div className="text-sm font-semibold text-navy-900">{point.title}</div>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{point.desc}</p>
+                  <div className="text-sm font-semibold text-navy-900 dark:text-slate-100">
+                    {point.title}
+                  </div>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {point.desc}
+                  </p>
                 </div>
               </li>
             ))}
@@ -318,12 +379,14 @@ export function AboutPage() {
         </section>
 
         {/* 6. What BriefReady Is Not */}
-        <section className="mt-8 rounded-xl border border-amber-200 bg-amber-50/70 p-5 sm:p-6">
+        <section className="mt-8 rounded-xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-800/70 dark:bg-amber-950/50 sm:p-6">
           <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" strokeWidth={1.75} />
             <div>
-              <h2 className="text-sm font-semibold text-amber-950">What BriefReady is not</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-amber-900/90">
+              <h2 className="font-display text-sm font-semibold text-amber-950 dark:text-amber-200">
+                What BriefReady is not
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-amber-900/90 dark:text-amber-200/85">
                 BriefReady does not generate legal contracts, binding pricing quotes, or automatic
                 project approvals. It organizes what a client said and highlights what is still
                 missing—so humans always review, negotiate, and make the final call.
@@ -333,19 +396,21 @@ export function AboutPage() {
         </section>
 
         {/* Closing CTA */}
-        <section className="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-slate-200 bg-navy-900 p-6 text-white sm:flex-row sm:items-center sm:p-8">
+        <section className="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-slate-200 bg-navy-900 p-6 text-white dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-center sm:p-8">
           <div>
-            <h2 className="text-lg font-semibold">Ready to test it on a real client message?</h2>
-            <p className="mt-1 text-sm text-navy-200">
+            <h2 className="font-display text-lg font-semibold">
+              Ready to test it on a real client message?
+            </h2>
+            <p className="mt-1 text-sm text-navy-200 dark:text-slate-300">
               Paste a rough request into the workspace and inspect every quote yourself.
             </p>
           </div>
           <Link
             to="/workspace"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-slate-100"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 transition-all duration-150 hover:bg-slate-100 active:scale-[0.97] dark:bg-brand-600 dark:text-white dark:hover:bg-brand-500"
           >
             Try the Workspace
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
           </Link>
         </section>
       </main>

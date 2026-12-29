@@ -71,7 +71,7 @@ export function LandingPage() {
     },
     {
       icon: FileSearch,
-      title: 'Prioritised client questions',
+      title: 'Prioritized client questions',
       desc: 'Generates high, medium, and low-priority questions ready for WhatsApp or formal email.',
     },
     {

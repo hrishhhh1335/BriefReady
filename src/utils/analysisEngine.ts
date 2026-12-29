@@ -140,30 +140,101 @@ function makeItem(
   };
 }
 
-export function computeScopeReadiness(items: ExtractedItem[]) {
+export type DimensionSummaryStatus = 'Confirmed' | 'Unclear' | 'Missing';
+
+export interface EffectiveDimensionStatus {
+  status: DimensionSummaryStatus;
+  aiStatus: DimensionSummaryStatus;
+  isUserConfirmed: boolean;
+}
+
+export function getAiDimensionStatus(dimItems: ExtractedItem[]): DimensionSummaryStatus {
+  if (dimItems.length === 0 || dimItems.every((i) => i.status === 'Missing')) {
+    return 'Missing';
+  }
+  const hasConfirmed = dimItems.some((i) => i.status === 'Confirmed');
+  const hasIssues = dimItems.some(
+    (i) => i.status === 'Unclear' || i.status === 'Missing' || i.status === 'Unverified'
+  );
+  if (hasConfirmed && !hasIssues) {
+    return 'Confirmed';
+  }
+  return 'Unclear';
+}
+
+export function getEffectiveDimensionStatus(
+  dimKey: DimensionKey,
+  items: ExtractedItem[],
+  dimensionOverrides?: Partial<Record<DimensionKey, { userConfirmed: boolean; originalStatus: DimensionSummaryStatus }>>
+): EffectiveDimensionStatus {
+  const dimItems = items.filter((i) => i.dimension === dimKey);
+  const aiStatus = getAiDimensionStatus(dimItems);
+  const override = dimensionOverrides?.[dimKey];
+
+  if (override?.userConfirmed === true) {
+    return {
+      status: 'Confirmed',
+      aiStatus: override.originalStatus ?? aiStatus,
+      isUserConfirmed: (override.originalStatus ?? aiStatus) !== 'Confirmed',
+    };
+  }
+
+  if (override?.userConfirmed === false) {
+    const revertedStatus: DimensionSummaryStatus =
+      aiStatus === 'Confirmed' ? 'Unclear' : aiStatus;
+    return {
+      status: revertedStatus,
+      aiStatus: override.originalStatus ?? aiStatus,
+      isUserConfirmed: false,
+    };
+  }
+
+  return {
+    status: aiStatus,
+    aiStatus,
+    isUserConfirmed: false,
+  };
+}
+
+export function computeScopeReadiness(
+  items: ExtractedItem[],
+  dimensionOverrides?: Partial<Record<DimensionKey, { userConfirmed: boolean; originalStatus: DimensionSummaryStatus }>>
+) {
   const confirmedDimensions: DimensionKey[] = [];
+  const unclearDimensions: DimensionKey[] = [];
+  const missingDimensions: DimensionKey[] = [];
   const unresolvedDimensions: DimensionKey[] = [];
+  const dimensionStatuses = {} as Record<DimensionKey, EffectiveDimensionStatus>;
 
   for (const dim of DIMENSIONS) {
-    const dimItems = items.filter((i) => i.dimension === dim.key);
-    const hasConfirmed = dimItems.some((i) => i.status === 'Confirmed');
-    const hasIssues = dimItems.some(
-      (i) => i.status === 'Unclear' || i.status === 'Missing' || i.status === 'Unverified'
-    );
-    if (hasConfirmed && !hasIssues) {
+    const eff = getEffectiveDimensionStatus(dim.key, items, dimensionOverrides);
+    dimensionStatuses[dim.key] = eff;
+
+    if (eff.status === 'Confirmed') {
       confirmedDimensions.push(dim.key);
+    } else if (eff.status === 'Unclear') {
+      unclearDimensions.push(dim.key);
+      unresolvedDimensions.push(dim.key);
     } else {
+      missingDimensions.push(dim.key);
       unresolvedDimensions.push(dim.key);
     }
   }
 
-  const percentage = Math.round((confirmedDimensions.length / 6) * 100);
+  const totalDimensions = DIMENSIONS.length;
+  const percentage = Math.round((confirmedDimensions.length / totalDimensions) * 100);
   return {
+    totalDimensions,
     percentage,
     confirmedCount: confirmedDimensions.length,
+    unclearCount: unclearDimensions.length,
+    missingCount: missingDimensions.length,
     unresolvedCount: unresolvedDimensions.length,
     confirmedDimensions,
+    unclearDimensions,
+    missingDimensions,
     unresolvedDimensions,
+    dimensionStatuses,
   };
 }
 

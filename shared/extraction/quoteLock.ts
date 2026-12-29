@@ -139,6 +139,59 @@ function findVerbatimSpan(
   return null;
 }
 
+const CONDITIONAL_PHRASE_PATTERN =
+  /\b(?:maybe|later|if it(?:'|’)s not too complicated|if not too complicated|could|might|possibly|perhaps|eventually|if possible|nice to have|down the road)\b/i;
+
+function findConditionalPhrase(text: string): string | null {
+  const match = text.match(CONDITIONAL_PHRASE_PATTERN);
+  return match ? match[0] : null;
+}
+
+const PENDING_LINE_PATTERN =
+  /\b(?:to be confirmed|pending confirmation|unconfirmed|optional|maybe|later|if it(?:'|’)s not too complicated|if not too complicated|if possible|nice to have|could)\b/i;
+
+/**
+ * Splits a brief field so pending/optional lines never appear unqualified
+ * alongside Confirmed deliverables or Confirmed features.
+ */
+function separatePendingLines(text: string): string {
+  const rawLines = text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (rawLines.length === 0) return 'To be confirmed';
+
+  const confirmed: string[] = [];
+  const pending: string[] = [];
+  let inPendingSection = false;
+
+  for (const line of rawLines) {
+    if (/^unconfirmed\s*\/?\s*pending\s*:?$/i.test(line)) {
+      inPendingSection = true;
+      continue;
+    }
+    if (/^confirmed\s*:?$/i.test(line)) {
+      inPendingSection = false;
+      continue;
+    }
+
+    if (inPendingSection || PENDING_LINE_PATTERN.test(line)) {
+      pending.push(line);
+    } else {
+      confirmed.push(line);
+    }
+  }
+
+  if (pending.length === 0) {
+    return confirmed.join('\n');
+  }
+  if (confirmed.length === 0) {
+    return ['To be confirmed', '', 'Unconfirmed / Pending:', ...pending].join('\n');
+  }
+  return [...confirmed, '', 'Unconfirmed / Pending:', ...pending].join('\n');
+}
+
 /**
  * Deterministic Quote-Lock verification pass.
  * Never trusts LLM-supplied indices and downgrades any Confirmed/Unclear claim
@@ -193,6 +246,29 @@ export function verifyAndBuildAnalysisResult(
         uncertaintyReason: item.uncertaintyReason
           ? `${reasonPrefix} ${item.uncertaintyReason}`
           : reasonPrefix,
+      };
+    }
+
+    // Deterministically prevent conditional/optional wording from being marked Confirmed
+    const conditionalHit =
+      item.status === 'Confirmed'
+        ? findConditionalPhrase(span.exactText)
+        : null;
+
+    if (conditionalHit) {
+      downgradedClaims += 1;
+      const condNote = `Quote-Lock downgraded this from Confirmed to Unclear because it uses conditional/optional wording ("${conditionalHit}").`;
+      return {
+        id,
+        dimension: item.dimension,
+        description: item.description,
+        status: 'Unclear',
+        quote: span.exactText,
+        startIndex: span.start,
+        endIndex: span.end,
+        uncertaintyReason: item.uncertaintyReason
+          ? `${condNote} ${item.uncertaintyReason}`
+          : condNote,
       };
     }
 
@@ -271,6 +347,12 @@ export function verifyAndBuildAnalysisResult(
     return dimItems.length === 0 || dimItems.every((item) => item.status === 'Missing');
   }).length;
 
+  const sanitizedBrief: RawExtraction['brief'] = {
+    ...raw.brief,
+    deliverables: separatePendingLines(raw.brief.deliverables),
+    features: separatePendingLines(raw.brief.features),
+  };
+
   return {
     originalMessage,
     analyzedAt: new Date().toISOString(),
@@ -278,7 +360,7 @@ export function verifyAndBuildAnalysisResult(
     vagueTerms: verifiedVagueTerms,
     questions,
     deliverablesChecklist,
-    brief: raw.brief,
+    brief: sanitizedBrief,
     isDemoMode: false,
     analysisMeta: {
       mode: 'live',

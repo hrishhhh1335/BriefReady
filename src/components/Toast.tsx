@@ -24,9 +24,12 @@ export function Toast({ toast, onClose }: ToastProps) {
   if (!toast) return null;
 
   const styles = {
-    success: 'bg-navy-900 text-white border-navy-800',
-    info: 'bg-white text-slate-900 border-slate-200',
-    error: 'bg-red-600 text-white border-red-700',
+    success:
+      'bg-navy-900 text-white border-navy-800 dark:bg-emerald-950 dark:text-emerald-200 dark:border-emerald-800/80',
+    info:
+      'bg-white text-slate-900 border-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700',
+    error:
+      'bg-red-600 text-white border-red-700 dark:bg-rose-950 dark:text-rose-200 dark:border-rose-800/80',
   };
 
   const Icon =
@@ -41,14 +44,14 @@ export function Toast({ toast, onClose }: ToastProps) {
       <div
         className={`flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm font-medium shadow-elevated ${styles[toast.type]}`}
       >
-        <Icon className="h-4 w-4 shrink-0" />
+        <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
         <span>{toast.text}</span>
         <button
           onClick={onClose}
           aria-label="Dismiss notification"
           className="ml-1 rounded p-0.5 opacity-70 transition hover:opacity-100"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-4 w-4" strokeWidth={1.75} />
         </button>
       </div>
     </div>

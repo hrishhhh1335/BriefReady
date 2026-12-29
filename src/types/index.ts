@@ -118,6 +118,11 @@ export interface AnalysisApiError {
   details?: string[];
 }
 
+export interface DimensionOverride {
+  userConfirmed: boolean;
+  originalStatus: 'Confirmed' | 'Unclear' | 'Missing';
+}
+
 export interface AnalysisResult {
   originalMessage: string;
   analyzedAt: string;
@@ -129,6 +134,7 @@ export interface AnalysisResult {
   isDemoMode: boolean;
   matchedScenarioId?: string;
   analysisMeta?: AnalysisMeta;
+  dimensionOverrides?: Partial<Record<DimensionKey, DimensionOverride>>;
 }
 
 export interface SampleScenario {

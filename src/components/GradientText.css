@@ -1,0 +1,79 @@
+.animated-gradient-text {
+  position: relative;
+  display: inline;
+  vertical-align: baseline;
+}
+
+.animated-gradient-text .text-content {
+  display: inline;
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-repeat: repeat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.animated-gradient-text.variant-flow .text-content {
+  animation-name: gradient-text-flow;
+  animation-timing-function: linear;
+}
+
+.animated-gradient-text.variant-shimmer .text-content {
+  animation-name: gradient-text-shimmer;
+  animation-timing-function: linear;
+}
+
+.animated-gradient-text.variant-pulse .text-content {
+  background-size: 200% 200%;
+  animation-name: gradient-text-pulse;
+}
+
+.animated-gradient-text.pause-on-hover:hover .text-content {
+  animation-play-state: paused;
+}
+
+.animated-gradient-text .text-content-glow {
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, var(--gt-glow, 0)));
+}
+
+.dark .animated-gradient-text .text-content-glow {
+  filter: drop-shadow(0 0 22px rgba(56, 189, 248, var(--gt-glow, 0)));
+}
+
+@keyframes gradient-text-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 250% 50%;
+  }
+}
+
+@keyframes gradient-text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes gradient-text-pulse {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-gradient-text .text-content {
+    animation: none !important;
+    background-position: 50% 50%;
+  }
+}
