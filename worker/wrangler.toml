@@ -1,0 +1,12 @@
+name = "briefready-api"
+main = "index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Optional comma-separated allowlist for production browser origins, e.g.:
+# ALLOWED_ORIGINS = "https://briefready.example.com"
+ALLOWED_ORIGINS = ""
+
+# Set the NVIDIA NIM API key as an encrypted Worker secret (never commit keys):
+#   npx wrangler secret put NVIDIA_API_KEY

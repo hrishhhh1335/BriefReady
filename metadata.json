@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady — Quote-Locked Project Briefs",
+  "description": "Turn vague client requests into clear, evidence-backed project briefs with deterministic Quote-Lock verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
