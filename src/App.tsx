@@ -6,6 +6,7 @@ import { FeaturesPage } from './pages/FeaturesPage';
 import { AboutPage } from './pages/AboutPage';
 import { WorkspacePage } from './pages/WorkspacePage';
 import { ThemeProvider } from './context/ThemeContext';
+import { FloatingQuickLinks } from './components/FloatingQuickLinks';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="/workspace" element={<WorkspacePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <FloatingQuickLinks />
         </BrowserRouter>
       </div>
     </ThemeProvider>
