@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, useSearchParams } from 'react-router-dom';
 import {
   FilePlus2,
   RotateCcw,
@@ -127,6 +127,31 @@ export function WorkspacePage() {
               </span>
             )}
           </div>
+
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Workspace site navigation">
+            {[
+              { label: 'Dashboard', to: '/dashboard' },
+              { label: 'Product', to: '/product' },
+              { label: 'How it works', to: '/how-it-works' },
+              { label: 'Features', to: '/features' },
+              { label: 'About', to: '/about' },
+              { label: 'Workspace', to: '/workspace' },
+            ].map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+                    isActive
+                      ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
