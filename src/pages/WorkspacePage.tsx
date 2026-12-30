@@ -95,7 +95,7 @@ export function WorkspacePage() {
   return (
     <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100">
       {/* Top Workspace Nav */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 no-print">
+      <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 shadow-[0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-md dark:border-slate-800/90 dark:bg-slate-900/95 no-print">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link

@@ -44,19 +44,19 @@ export function InputPanel({
   return (
     <div className="mx-auto max-w-4xl space-y-6 animate-fade-in">
       <div className="text-center">
-        <h1 className="mt-4 text-balance font-display text-2xl font-extrabold tracking-tight text-navy-900 animate-hero-reveal dark:text-slate-100 sm:text-3xl">
+        <h1 className="mt-4 text-balance font-display text-2xl font-extrabold tracking-[-0.025em] text-navy-900 animate-hero-reveal dark:text-slate-100 sm:text-3xl">
           Paste a client request to begin
         </h1>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600 animate-hero-reveal-delay-1 dark:text-slate-300">
+        <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-slate-600 animate-hero-reveal-delay-1 dark:text-slate-300">
           BriefReady analyzes the text with structured JSON validation and deterministic Quote-Lock
           verification—flagging vague wording and missing dimensions without inventing scope.
         </p>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+      <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.07)] dark:border-slate-800/90 dark:bg-slate-900 dark:shadow-none sm:p-6">
         <label
           htmlFor="client-request-input"
-          className="block text-sm font-semibold text-navy-900 dark:text-slate-100"
+          className="block text-sm font-semibold tracking-[-0.01em] text-navy-900 dark:text-slate-100"
         >
           Client Project Request
         </label>
@@ -66,7 +66,7 @@ export function InputPanel({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Paste your client's project request here..."
-          className={`mt-2.5 w-full resize-y rounded-lg border bg-slate-50/50 p-4 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-800 ${
+          className={`mt-2.5 w-full resize-y rounded-lg border bg-slate-50/60 p-4 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:bg-white focus:outline-none focus:ring-2 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-800 ${
             isOverLimit
               ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20 dark:border-rose-700'
               : 'border-slate-200 focus:border-brand-500 focus:ring-brand-500/20 dark:border-slate-700'

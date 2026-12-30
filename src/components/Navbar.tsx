@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: 'How it works', to: '/how-it-works' },
   { label: 'Features', to: '/features' },
   { label: 'About', to: '/about' },
+  { label: 'Workspace', to: '/workspace' },
 ];
 
 export function Navbar() {
